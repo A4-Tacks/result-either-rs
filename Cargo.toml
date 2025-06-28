@@ -1,0 +1,16 @@
+[package]
+name = "result-either"
+version = "0.1.0"
+edition = "2021"
+
+authors = ["A4-Tacks <wdsjxhno1001@163.com>"]
+keywords = ["result", "extension"]
+categories = ["no-std", "no-std::no-alloc"]
+description = "Result err variant methods, e.g cloned_err"
+
+license = "MIT"
+repository = "https://github.com/A4-Tacks/result-either-rs"
+
+readme = "README.md"
+
+[dependencies]
