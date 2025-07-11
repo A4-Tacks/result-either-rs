@@ -91,6 +91,42 @@ pub trait ResultExt: ResultLike {
         self.by_mut().map_err(DerefMut::deref_mut)
     }
 
+    /// Like [`Result::as_deref`], but on [`Ok`] and [`Err`]
+    ///
+    /// # Examples
+    /// ```
+    /// # use result_either::ResultExt;
+    /// let x: Result<String, String> = Err("foo".to_owned());
+    /// let y: &str = x.either_as_deref();
+    /// ```
+    fn either_as_deref(&self) -> &<Self::T as Deref>::Target
+    where Self::T: Deref,
+          Self::E: Deref<Target = <Self::T as Deref>::Target>
+    {
+        match self.by_ref() {
+            Ok(x) => x,
+            Err(x) => x,
+        }
+    }
+
+    /// Like [`Result::as_deref`], but on [`Ok`] and [`Err`]
+    ///
+    /// # Examples
+    /// ```
+    /// # use result_either::ResultExt;
+    /// let x: Result<String, String> = Err("foo".to_owned());
+    /// let y: &str = x.either_as_deref();
+    /// ```
+    fn either_as_deref_mut(&mut self) -> &mut <Self::T as Deref>::Target
+    where Self::T: DerefMut,
+          Self::E: DerefMut<Target = <Self::T as Deref>::Target>
+    {
+        match self.by_mut() {
+            Ok(x) => x,
+            Err(x) => x,
+        }
+    }
+
     /// Like [`Result::copied`], but on [`Err`]
     ///
     /// # Examples
