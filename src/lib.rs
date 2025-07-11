@@ -208,6 +208,64 @@ pub trait ResultExt: ResultLike {
         }
     }
 
+    /// Like [`Result::unwrap_or`], but on [`Err`]
+    ///
+    /// # Examples
+    /// ```
+    /// # use result_either::ResultExt;
+    /// let ok: Result<usize, &str> = Ok(1);
+    /// let err: Result<usize, &str> = Err("err");
+    ///
+    /// assert_eq!(ok.unwrap_err_or("ok"),  "ok");
+    /// assert_eq!(err.unwrap_err_or("ok"), "err");
+    /// ```
+    fn unwrap_err_or(self, default: Self::E) -> Self::E {
+        match self.by() {
+            Ok(_) => default,
+            Err(e) => e,
+        }
+    }
+
+    /// Like [`Result::unwrap_or_else`], but on [`Err`]
+    ///
+    /// # Examples
+    /// ```
+    /// # use result_either::ResultExt;
+    /// let ok: Result<usize, &str> = Ok(1);
+    /// let err: Result<usize, &str> = Err("err");
+    ///
+    /// assert_eq!(ok.unwrap_err_or_else(|_| "ok"),  "ok");
+    /// assert_eq!(err.unwrap_err_or_else(|_| "ok"), "err");
+    /// ```
+    fn unwrap_err_or_else<F>(self, op: F) -> Self::E
+    where F: FnOnce(Self::T) -> Self::E,
+    {
+        match self.by() {
+            Ok(ok) => op(ok),
+            Err(e) => e,
+        }
+    }
+
+    /// Like [`Result::unwrap_or_default`], but on [`Err`]
+    ///
+    /// # Examples
+    /// ```
+    /// # use result_either::ResultExt;
+    /// let ok: Result<usize, &str> = Ok(1);
+    /// let err: Result<usize, &str> = Err("err");
+    ///
+    /// assert_eq!(ok.unwrap_err_or_default(),  "");
+    /// assert_eq!(err.unwrap_err_or_default(), "err");
+    /// ```
+    fn unwrap_err_or_default(self) -> Self::E
+    where Self::E: Default,
+    {
+        match self.by() {
+            Ok(_) => Default::default(),
+            Err(e) => e,
+        }
+    }
+
     /// Like [`Result::transpose`], but on [`Err`]
     ///
     /// # Examples
