@@ -321,5 +321,24 @@ pub trait ResultExt: ResultLike {
             Err(x) => Ok(x),
         }
     }
+
+    /// Unpack `Result<T, T>`
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use result_either::ResultExt;
+    /// let ok:  Result<i32, i32> = Ok(3);
+    /// let err: Result<i32, i32> = Err(4);
+    /// assert_eq!(ok.into_inner(), 3);
+    /// assert_eq!(err.into_inner(), 4);
+    /// ```
+    fn into_inner<O>(self) -> O
+    where Self: ResultExt<T = O, E = O>,
+    {
+        match self.by() {
+            Ok(x) | Err(x) => x,
+        }
+    }
 }
 impl<T: ResultLike> ResultExt for T { }
