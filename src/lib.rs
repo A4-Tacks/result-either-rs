@@ -245,5 +245,23 @@ pub trait ResultExt: ResultLike {
     {
         self.by().map_err(Into::into)
     }
+
+    /// Map `Ok(x) => Err(x)`, `Err(x) => Ok(x)`
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use result_either::ResultExt;
+    /// let ok:  Result<i32, i32> = Ok(3);
+    /// let err: Result<i32, i32> = Err(4);
+    /// assert_eq!(ok.flip(), Err(3));
+    /// assert_eq!(err.flip(), Ok(4));
+    /// ```
+    fn flip(self) -> Result<Self::E, Self::T> {
+        match self.by() {
+            Ok(x) => Err(x),
+            Err(x) => Ok(x),
+        }
+    }
 }
 impl<T: ResultLike> ResultExt for T { }
